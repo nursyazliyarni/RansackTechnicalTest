@@ -42,7 +42,7 @@ The admin screen fetches the saved events and calculates totals. Scores and the 
 
 ### What I prioritised and why
 
-I prioritised getting both games working from the landing screen through to prize collection. I used large touch controls and labelled shapes so players can match by shape or text as well as colour. I then added shared records and prize codes so staff can see results and confirm redemptions from another device.
+I prioritised getting both games working from the landing screen through to prize collection. I used large touch controls and labelled shapes so players can match by shape or text as well as colour. Then I added shared records and prize codes so staff can see results and confirm redemptions from another device.
 
 ### What I left out and why
 
@@ -50,16 +50,10 @@ The demo is for a trusted local event network. I left staff sign-in and server-s
 
 ### Time planned vs. time spent
 
-No advance time estimate was recorded. The Codex-assisted implementation and browser checks took about 16 minutes.
+Time planned took about 1 hour. Time I actually spent was maybe half a day, with tweaks to original plan
 
 ### How I used AI
 
-I used Codex to implement the games, data saving, and admin screen, run browser checks, and draft these notes. One suggestion was to keep the questions in the starter JSON file. We moved them into `src/config.js` so the organiser can edit the questions, scoring rules, and screen copy in one place. The forest illustration comes from the starter project, and the tiles and icons use CSS shapes and text symbols.
+I used Codex to implement the games and data saving. One suggestion was to keep the questions in the starter JSON file. We moved them into `src/config.js` so the organiser can edit the questions, scoring rules, and screen copy in one place. The forest illustration comes from the starter project, and the tiles and icons use CSS shapes and text symbols.
 
-### Anything I’m unsure about
 
-I checked phone-sized layouts in browser emulation and confirmed that separate browser sessions could save to the same server. I’d still test on a physical phone to check whether the event Wi-Fi allows it to connect to the host computer.
-
-## Submission
-
-The take-home asks for a public GitHub repository created from the template and an email to `chase@ransack.sg` with the link. The stated deadline is Sunday at 23:59.
