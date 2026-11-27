@@ -1,15 +1,32 @@
-// Your app's connection to the "database" (the server in server.js).
-// Use these from your screens, the same way you'd use a database service.
-
-// Call this whenever something worth recording happens.
-export async function saveRecord(record) {
-  // TODO: send `record` to POST /api/records
+async function request(path, options) {
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 6000)
+  try {
+    const response = await fetch(path, { ...options, cache: 'no-store', signal: controller.signal })
+    const data = await response.json()
+    if (!response.ok) throw Object.assign(new Error('Request failed'), { code: data.code })
+    return data
+  } finally {
+    clearTimeout(timeout)
+  }
 }
 
-// Call this from the Admin Screen to get everything that was saved.
-export async function getRecords() {
-  // TODO: fetch the records from GET /api/records
-  return []
+export function saveRecord(record) {
+  return request('/api/records', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(record),
+  })
 }
 
-// Change these functions or add your own if you prefer.
+export function getRecords() {
+  return request('/api/records')
+}
+
+export function getPrize(code) {
+  return request('/api/prizes/' + encodeURIComponent(code))
+}
+
+export function redeemPrize(code) {
+  return request('/api/prizes/' + encodeURIComponent(code), { method: 'POST' })
+}

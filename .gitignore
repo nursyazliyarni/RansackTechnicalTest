@@ -4,6 +4,8 @@ dist
 .env.*
 *.log
 .DS_Store
+.play-and-win-records.json
+.play-and-win-records.tmp
 
 # Interviewer-only documents (keep out of the public template)
 internal/
